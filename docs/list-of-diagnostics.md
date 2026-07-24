@@ -2,7 +2,7 @@
 
 ## Analyzer Warnings
 
-### ASP (`ASP0000-ASP0030`)
+### ASP (`ASP0000-ASP0033`)
 
 | Diagnostic ID     | Description |
 | :---------------- | :---------- |
@@ -36,6 +36,9 @@
 |  __`ASP0028`__ | Consider using ListenAnyIP() instead of Listen(IPAddress.Any) |
 |  __`ASP0029`__ | Experimental warning for validations resolver APIs |
 |  __`ASP0030`__ | Experimental warning for QuickGrid virtualization anchoring APIs |
+|  __`ASP0031`__ | [ValidatableType] is applied to a type that is not accessible from generated code |
+|  __`ASP0032`__ | A validatable property is not accessible and is silently skipped |
+|  __`ASP0033`__ | A type participating in validation is not part of the validatable graph |
 
 ### API (`API1000-API1003`)
 
