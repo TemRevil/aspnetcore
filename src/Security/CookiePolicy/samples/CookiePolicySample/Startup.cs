@@ -81,21 +81,24 @@ public class Startup
         var cookies = context.Request.Cookies;
         var pathBase = context.Request.PathBase.ToUriComponent();
         var path = context.Request.Path.ToUriComponent();
+        var encodedPathBase = HtmlEncode(pathBase);
+        var encodedNeedsConsentPath = HtmlEncode($"/NeedsConsent{path}");
+        var encodedNeedsNoConsentPath = HtmlEncode($"/NeedsNoConsent{path}");
         response.ContentType = "text/html";
         await response.WriteAsync("<html><body>\r\n");
 
-        await response.WriteAsync($"<a href=\"{pathBase}/\">Home</a><br>\r\n");
-        await response.WriteAsync($"<a href=\"{pathBase}/Login\">Login</a><br>\r\n");
-        await response.WriteAsync($"<a href=\"{pathBase}/Logout\">Logout</a><br>\r\n");
-        await response.WriteAsync($"<a href=\"{pathBase}/CreateTempCookie\">Create Temp Cookie</a><br>\r\n");
-        await response.WriteAsync($"<a href=\"{pathBase}/RemoveTempCookie\">Remove Temp Cookie</a><br>\r\n");
-        await response.WriteAsync($"<a href=\"{pathBase}/CreateEssentialCookie\">Create Essential Cookie</a><br>\r\n");
-        await response.WriteAsync($"<a href=\"{pathBase}/RemoveEssentialCookie\">Remove Essential Cookie</a><br>\r\n");
-        await response.WriteAsync($"<a href=\"{pathBase}/GrantConsent\">Grant Consent</a><br>\r\n");
-        await response.WriteAsync($"<a href=\"{pathBase}/WithdrawConsent\">Withdraw Consent</a><br>\r\n");
+        await response.WriteAsync($"<a href=\"{encodedPathBase}/\">Home</a><br>\r\n");
+        await response.WriteAsync($"<a href=\"{encodedPathBase}/Login\">Login</a><br>\r\n");
+        await response.WriteAsync($"<a href=\"{encodedPathBase}/Logout\">Logout</a><br>\r\n");
+        await response.WriteAsync($"<a href=\"{encodedPathBase}/CreateTempCookie\">Create Temp Cookie</a><br>\r\n");
+        await response.WriteAsync($"<a href=\"{encodedPathBase}/RemoveTempCookie\">Remove Temp Cookie</a><br>\r\n");
+        await response.WriteAsync($"<a href=\"{encodedPathBase}/CreateEssentialCookie\">Create Essential Cookie</a><br>\r\n");
+        await response.WriteAsync($"<a href=\"{encodedPathBase}/RemoveEssentialCookie\">Remove Essential Cookie</a><br>\r\n");
+        await response.WriteAsync($"<a href=\"{encodedPathBase}/GrantConsent\">Grant Consent</a><br>\r\n");
+        await response.WriteAsync($"<a href=\"{encodedPathBase}/WithdrawConsent\">Withdraw Consent</a><br>\r\n");
         await response.WriteAsync("<br>\r\n");
-        await response.WriteAsync($"<a href=\"/NeedsConsent{path}\">Needs Consent</a><br>\r\n");
-        await response.WriteAsync($"<a href=\"/NeedsNoConsent{path}\">Needs No Consent</a><br>\r\n");
+        await response.WriteAsync($"<a href=\"{encodedNeedsConsentPath}\">Needs Consent</a><br>\r\n");
+        await response.WriteAsync($"<a href=\"{encodedNeedsNoConsentPath}\">Needs No Consent</a><br>\r\n");
         await response.WriteAsync("<br>\r\n");
 
         var feature = context.Features.Get<ITrackingConsentFeature>();

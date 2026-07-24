@@ -52,7 +52,7 @@ public class Startup
                     await context.Response.WriteAsync($"Error adding: {HtmlEncode(toAdd)}<br>");
                     await context.Response.WriteAsync(HtmlEncode(ex.ToString()).Replace(Environment.NewLine, "<br>"));
                 }
-                await context.Response.WriteAsync("<br><a href=\"" + context.Request.PathBase.ToUriComponent() + "\">back</a>");
+                await context.Response.WriteAsync("<br><a href=\"" + HtmlEncode(context.Request.PathBase.ToUriComponent()) + "\">back</a>");
                 await context.Response.WriteAsync("</body></html>");
                 return;
             }
@@ -76,7 +76,7 @@ public class Startup
                 {
                     await context.Response.WriteAsync($"Not found: {HtmlEncode(toRemove)}");
                 }
-                await context.Response.WriteAsync("<br><a href=\"" + context.Request.PathBase.ToUriComponent() + "\">back</a>");
+                await context.Response.WriteAsync("<br><a href=\"" + HtmlEncode(context.Request.PathBase.ToUriComponent()) + "\">back</a>");
                 await context.Response.WriteAsync("</body></html>");
                 return;
             }
@@ -94,7 +94,7 @@ public class Startup
                 await context.Response.WriteAsync($"<a href=\"{HtmlEncode(fullPrefix)}\">{HtmlEncode(fullPrefix)}</a> <a href=\"?remove={UrlEncode(fullPrefix)}\">(remove)</a><br>");
             }
 
-            await context.Response.WriteAsync("<form action=\"" + context.Request.PathBase.ToUriComponent() + "\" method=\"GET\">");
+            await context.Response.WriteAsync("<form action=\"" + HtmlEncode(context.Request.PathBase.ToUriComponent()) + "\" method=\"GET\">");
             await context.Response.WriteAsync("<input type=\"text\" name=\"add\" value=\"http://localhost:12348\" >");
             await context.Response.WriteAsync("<input type=\"submit\" value=\"Add\">");
             await context.Response.WriteAsync("</form>");
