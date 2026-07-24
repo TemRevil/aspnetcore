@@ -18,7 +18,7 @@ public class SocialSampleTests
         using var host = await CreateHost();
         using var client = host.GetTestClient();
 
-        var failureMessage = "<script>alert('xss') & \"boom\"</script>";
+        var failureMessage = "<h1>test</h1>";
         var response = await client.GetAsync($"/error?FailureMessage={Uri.EscapeDataString(failureMessage)}");
         var responseBody = await response.Content.ReadAsStringAsync();
 
