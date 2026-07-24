@@ -413,7 +413,7 @@ public class Startup
                 var response = context.Response;
                 response.ContentType = "text/html";
                 await response.WriteAsync("<html><body>");
-                await response.WriteAsync("An remote failure has occurred: " + context.Request.Query["FailureMessage"] + "<br>");
+                await response.WriteAsync("An remote failure has occurred: " + HtmlEncoder.Default.Encode(context.Request.Query["FailureMessage"]) + "<br>");
                 await response.WriteAsync("<a href=\"/\">Home</a>");
                 await response.WriteAsync("</body></html>");
             });
@@ -506,4 +506,3 @@ public class Startup
         await response.WriteAsync("</body></html>");
     }
 }
-
